@@ -1,18 +1,15 @@
-from collections import defaultdict
+def twoSum(nums, target):
 
-def groupAnagram(strs):
+    seen = {}
 
-    results = defaultdict(list)
+    for i, num in enumerate(nums):
+        complement = target - num
 
-    for s in strs:
-        counts = [0] * 26
+        if complement in seen:
+            return [seen[complement], i]
 
-        for c in s:
-            counts[ord(c) - ord("a")] += 1
+        seen[num] = i
 
-        results[tuple(counts)].append(s)
-
-    return list(results.values())
-
-strs = ["act","pots","tops","cat","stop","hat"]
-print(groupAnagram(strs))
+nums = [2, 7, 8, 9]
+target = 9
+print(twoSum(nums, target))
