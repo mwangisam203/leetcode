@@ -1,15 +1,16 @@
-from collections import defaultdict
+def consequetiveSeq(nums):
+    mySet = set(nums)
+    longest = 0
 
-def groupanagram(strs):
+    for n in nums:
+        if (n-1) not in mySet:
+            length = 0
 
-    res = defaultdict(list)
+            while (n + length) in mySet:
+                length += 1
 
-    for word in strs:
-        counts = [0] * 26 #a....z
+            longest = max(length, longest)
 
-        for char in word:
-            counts[ord(char) - ord("a")] += 1
+    return longest
 
-            res[tuple(counts)].append(word)
-
-    return list(res.values())
+print(consequetiveSeq([100, 2, 1, 3, 5, 200, 4]))
