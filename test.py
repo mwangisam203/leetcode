@@ -1,17 +1,24 @@
-def longestConsq(nums):
-    numSet = set(nums)
-    longest = 0
+def validPal(s):
+    l, r = 0, len(s) - 1
 
-    for n in numSet:
-        if (n-1) not in numSet:
-            length = 0
-        while (n + length) in numSet:
-            length += 1
-        longest = max(length, longest)
+    while l < r:
+        if not s[l].isalnum():
+            l += 1
+            continue
 
-    return longest
-nums = [1, 2, 4, 25, 3]
-print(longestConsq(nums))
+        if not s[r].isalnum():
+            r -= 1
+            continue
 
+        if s[l].lower() != s[r].lower():
+            return False
 
+        l += 1
+        r -= 1
+        
+    return True
+
+s = "raceacar"
+
+print(validPal(s))
     
