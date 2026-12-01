@@ -1,15 +1,17 @@
-def twoSum(nums, target):
+def longestConsq(nums):
+    numSet = set(nums)
+    longest = 0
 
-    seen = {}
+    for n in numSet:
+        if (n-1) not in numSet:
+            length = 0
+        while (n + length) in numSet:
+            length += 1
+        longest = max(length, longest)
 
-    for i, num in enumerate(nums):
-        complement = target - num
+    return longest
+nums = [1, 2, 4, 25, 3]
+print(longestConsq(nums))
 
-        if complement in seen:
-            return [seen[complement], i]
 
-        seen[num] = i
-
-nums = [2, 7, 8, 9]
-target = 9
-print(twoSum(nums, target))
+    
