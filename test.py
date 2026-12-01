@@ -5,7 +5,7 @@ def twoSumx(nums, target):
 
     while l < r:
         curSum = nums[l] + nums[r]
-        
+
         if curSum > target:
             r -= 1
 
@@ -16,6 +16,3 @@ def twoSumx(nums, target):
 
     return []
             
-nums = [1,2,3,4]
-target = 3
-print(twoSumx(nums, target))
