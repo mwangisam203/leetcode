@@ -1,24 +1,21 @@
-def validPal(s):
-    l, r = 0, len(s) - 1
+def twoSumx(nums, target):
+    l , r = 0, len(nums) - 1
+
+    
 
     while l < r:
-        if not s[l].isalnum():
-            l += 1
-            continue
-
-        if not s[r].isalnum():
-            r -= 1
-            continue
-
-        if s[l].lower() != s[r].lower():
-            return False
-
-        l += 1
-        r -= 1
+        curSum = nums[l] + nums[r]
         
-    return True
+        if curSum > target:
+            r -= 1
 
-s = "raceacar"
+        elif curSum < target:
+            l += 1
+        else:
+            return [l + 1, r + 1]
 
-print(validPal(s))
-    
+    return []
+            
+nums = [1,2,3,4]
+target = 3
+print(twoSumx(nums, target))
