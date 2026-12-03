@@ -42,3 +42,4 @@ def two_sum_ii(numbers, target):
 # The loop condition prevents using one element twice.
 
 # 3. 3Sum
+# Question: Return each distinct triplet whose values sum to zero.
