@@ -89,3 +89,4 @@ def max_area(heights):
         else:
             right -= 1
     return best
+# O(n) time and O(1) extra space.
