@@ -76,3 +76,16 @@ def three_sum(nums):
 
 # 4. Container With Most Water
 # Question: Return the greatest area between two height lines and the x-axis.
+
+# Move the shorter endpoint because it limits area while width shrinks.
+def max_area(heights):
+    left, right = 0, len(heights) - 1
+    best = 0
+    while left < right:
+        area = (right - left) * min(heights[left], heights[right])
+        best = max(best, area)
+        if heights[left] < heights[right]:
+            left += 1
+        else:
+            right -= 1
+    return best
