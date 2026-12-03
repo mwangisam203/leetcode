@@ -39,3 +39,4 @@ def two_sum_ii(numbers, target):
 # O(n) time and O(1) extra space; returned indices are 1-based.
 # Sorted order rules out all pairs on the discarded side after each move.
 # Example: [2, 7, 11, 15], target 9 returns [1, 2].
+# The loop condition prevents using one element twice.
