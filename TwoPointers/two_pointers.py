@@ -22,3 +22,4 @@ def is_valid_palindrome(s):
 # Invariant: every character pair outside the active interval matches.
 
 # 2. Two Sum II — Input Array Is Sorted
+# Question: Return the 1-based indices of the unique pair adding to target.
