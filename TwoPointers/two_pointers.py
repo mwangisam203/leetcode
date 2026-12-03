@@ -16,3 +16,4 @@ def is_valid_palindrome(s):
         left += 1
         right -= 1
     return True
+# O(n) time and O(1) extra space.
