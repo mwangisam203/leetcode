@@ -69,3 +69,4 @@ def three_sum(nums):
                 while left < right and values[right] == values[right + 1]:
                     right -= 1
     return triplets
+# O(n^2) time; the sorted copy uses O(n) space, excluding output.
