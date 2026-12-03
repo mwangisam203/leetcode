@@ -1,18 +1,15 @@
-def isPalindrome(s):
-    l, r = 0, len(s) - 1
+def conseq(nums):
+    numSet = set(nums)
+    longest = 0
 
-    while l < r:
-        if not s[l].isalnum():
-            l += 1
+    for n in numSet:
+        if (n - 1) not in numSet:
+            length = 0
+        while (n + length) in numSet:
+            length += 1
             continue
-        if not s[r].isalnum():
-            r -= 1
-            continue
-        if s[l].lower() != s[r].lower():
-            return False
+        longest = max(length, longest)
+    return longest
 
-        l += 1
-        r -= 1
-
-    return True
-    
+print(conseq([1, 0, 3, 100, 2, 5, 200, 4]))
+            
