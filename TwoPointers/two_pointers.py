@@ -90,3 +90,4 @@ def max_area(heights):
             right -= 1
     return best
 # O(n) time and O(1) extra space.
+# Area is endpoint distance multiplied by the shorter endpoint height.
