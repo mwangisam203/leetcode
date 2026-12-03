@@ -2,3 +2,17 @@
 
 # 1. Valid Palindrome
 # Question: Is the text a palindrome after ignoring non-alphanumeric characters and case?
+
+# Compare normalized characters at the two ends, moving inward.
+def is_valid_palindrome(s):
+    left, right = 0, len(s) - 1
+    while left < right:
+        while left < right and not s[left].isalnum():
+            left += 1
+        while left < right and not s[right].isalnum():
+            right -= 1
+        if s[left].lower() != s[right].lower():
+            return False
+        left += 1
+        right -= 1
+    return True
