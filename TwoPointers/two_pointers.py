@@ -36,3 +36,4 @@ def two_sum_ii(numbers, target):
         else:
             right -= 1
     return []
+# O(n) time and O(1) extra space; returned indices are 1-based.
