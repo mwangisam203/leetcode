@@ -20,3 +20,5 @@ def is_valid_palindrome(s):
 # Punctuation-only and empty strings are palindromes after normalization.
 # Example: "A man, a plan, a canal: Panama" returns True.
 # Invariant: every character pair outside the active interval matches.
+
+# 2. Two Sum II — Input Array Is Sorted
