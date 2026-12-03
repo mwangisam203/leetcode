@@ -71,3 +71,4 @@ def three_sum(nums):
     return triplets
 # O(n^2) time; the sorted copy uses O(n) space, excluding output.
 # Skip repeated anchors and pointer values so each triplet appears once.
+# Example: [-1, 0, 1, 2, -1, -4] returns two distinct triplets.
