@@ -18,3 +18,4 @@ def is_valid_palindrome(s):
     return True
 # O(n) time and O(1) extra space.
 # Punctuation-only and empty strings are palindromes after normalization.
+# Example: "A man, a plan, a canal: Panama" returns True.
