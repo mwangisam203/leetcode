@@ -23,3 +23,16 @@ def is_valid_palindrome(s):
 
 # 2. Two Sum II — Input Array Is Sorted
 # Question: Return the 1-based indices of the unique pair adding to target.
+
+# Raise the low value when the sum is small; lower the high value when it is large.
+def two_sum_ii(numbers, target):
+    left, right = 0, len(numbers) - 1
+    while left < right:
+        total = numbers[left] + numbers[right]
+        if total == target:
+            return [left + 1, right + 1]
+        if total < target:
+            left += 1
+        else:
+            right -= 1
+    return []
