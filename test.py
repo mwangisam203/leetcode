@@ -1,16 +1,18 @@
-def twoSumx(nums, target):
-    L, R = 0, len(nums) - 1
+def isPalindrome(s):
+    l, r = 0, len(s) - 1
 
-    while L < R:
-        curSum = nums[L] + nums[R]
+    while l < r:
+        if not s[l].isalnum():
+            l += 1
+            continue
+        if not s[r].isalnum():
+            r -= 1
+            continue
+        if s[l].lower() != s[r].lower():
+            return False
 
-        if curSum < target:
-            L += 1
-        elif curSum > target:
-            R -= 1
-        else:
-            return [L+1, R + 1]
+        l += 1
+        r -= 1
 
-    return[]
-        
-  
+    return True
+    
