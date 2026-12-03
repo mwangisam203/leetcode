@@ -93,3 +93,10 @@ def max_area(heights):
 # Area is endpoint distance multiplied by the shorter endpoint height.
 # Example: [1, 8, 6, 2, 5, 4, 8, 3, 7] returns 49.
 # Equal heights may discard either endpoint; this implementation moves right.
+
+
+if __name__ == "__main__":
+    print(is_valid_palindrome("A man, a plan, a canal: Panama"))
+    print(two_sum_ii([2, 7, 11, 15], 9))
+    print(three_sum([-1, 0, 1, 2, -1, -4]))
+    print(max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]))

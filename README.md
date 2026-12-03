@@ -44,6 +44,7 @@ in the same file also check for malformed streams.
 | File | Focus |
 | --- | --- |
 | [Arrays/arrays.py](Arrays/arrays.py) | Scans, sorting, two pointers, prefix sums, in-place operations |
+| [TwoPointers/two_pointers.py](TwoPointers/two_pointers.py) | First four NeetCode two-pointer problems with explanations |
 | [Hashing/hashing.py](Hashing/hashing.py) | Sets, counts, complement lookups, grouping, hash map design |
 | [Notes.py](Notes.py) | Minimum helpers, monotonic deque, duplicate-finding variants |
 | [Window exercises](tests/test_windows.py) | Fixed-size sums and longest substrings without repeats |
