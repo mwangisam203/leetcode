@@ -37,3 +37,4 @@ def two_sum_ii(numbers, target):
             right -= 1
     return []
 # O(n) time and O(1) extra space; returned indices are 1-based.
+# Sorted order rules out all pairs on the discarded side after each move.
