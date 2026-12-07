@@ -1,15 +1,29 @@
-def conseq(nums):
-    numSet = set(nums)
-    longest = 0
+def threeSum(nums):
+    res = []
+    nums.sort()
 
-    for n in numSet:
-        if (n - 1) not in numSet:
-            length = 0
-        while (n + length) in numSet:
-            length += 1
+    for i, num in enumerate(nums):
+        if i > 0 and num == nums(i - 1):
             continue
-        longest = max(length, longest)
-    return longest
 
-print(conseq([1, 0, 3, 100, 2, 5, 200, 4]))
+        l, r = i + 1, len(nums) - 1 
+
+        while l < r:
+            threeSum = num + nums[l] + nums[r]
+
+            if threeSum > 0:
+                nums[r] -= 1
+
+            elif threeSum < 0:
+                nums[l] += 1
+
+            else:
+                res.append([num, nums[l], nums[r]])
+                l += 1
+                r -= 1
+
+                while l < r and nums[l] == nums[l- 1]:
+                    l += 1
+
+    return res
             
