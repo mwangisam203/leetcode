@@ -1,27 +1,22 @@
-class Solution:
-    def threeSum(self, nums):
-        res = []
-        nums.sort()
+def validPalidrome(s):
+    left, right = 0, len(s) - 1
 
-        for i, num in enumerate(nums):
-            if i > 0 and num == nums[i - 1]:
-                continue
+    while left < right:
+        if not s[left].isalnum():
+            left += 1
+            continue
 
-            left, right = i + 1, len(nums) - 1
+        if not s[right].isalnum():
+            right -= 1
+            continue
 
-            while left < right:
-                threeSum = num + nums[left] + nums[right]
+        if s[left].lower() != s[right].lower():
+            return False
+        
+        left += 1
+        right -= 1
 
-                if threeSum > 0:
-                    right -= 1
-                elif threeSum < 0:
-                    left += 1
+    return True
 
-                else:
-                    res.append([num, nums[left], nums[right]])
-                    right -= 1
-                    left += 1
-
-                    while left < right and nums[left] == nums[right]:
-                        left += 1
-        return res
+s = "racecar"
+print(validPalidrome(s))
