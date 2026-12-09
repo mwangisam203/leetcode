@@ -186,3 +186,28 @@ if __name__ == "__main__":
     print(two_sum_ii([2, 7, 11, 15], 9))
     print(three_sum([-1, 0, 1, 2, -1, -4]))
     print(max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]))
+
+
+# Trapping rain water 
+
+class Solution:
+    def trap(self, height: list[int]) -> int:
+        if not height:
+            return 0
+
+        l, r = 0, len(height) - 1
+        leftMax, rightMax = (height[l], height[r])
+        res = 0
+
+        while l < r:
+            if leftMax < rightMax:
+                l += 1
+                leftMax = max(leftMax, height[l])
+                res += leftMax - height[l]
+
+            else:
+                r -= 1
+                rightMax = max(rightMax, height[r])
+                res += rightMax - height[r]
+
+        return res
