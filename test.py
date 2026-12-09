@@ -1,22 +1,20 @@
-def validPalidrome(s):
-    left, right = 0, len(s) - 1
+def maxArea(height):
+    left, right = 0, len(height) - 1
+    maxArea = 0
 
     while left < right:
-        if not s[left].isalnum():
+        h = min(height[left], height[right])
+        width = right - left
+        area = h * width
+
+        maxArea = max(maxArea, area)
+
+        if height[left] < height[right]:
             left += 1
-            continue
-
-        if not s[right].isalnum():
+        else:
             right -= 1
-            continue
 
-        if s[left].lower() != s[right].lower():
-            return False
-        
-        left += 1
-        right -= 1
+    return maxArea
 
-    return True
-
-s = "racecar"
-print(validPalidrome(s))
+height = [1,7,2,5,4,7,3,6]
+print(maxArea(height))
