@@ -1,21 +1,19 @@
-def topK(nums, k):
+def twoSum(nums, target):
 
-    counts = {}
+    l, r = 0, len(nums) - 1
 
-    for n in nums:
-        counts[n] = counts.get(n, 0) + 1
+    while l < r:
+        sum = nums[l] + nums[r]
 
-    buckets = [[] for _ in range(len(nums) + 1)]
+        if sum < target:
+            l += 1
 
-    for number, freq in counts.items():
-        buckets[freq].append(number)
+        elif sum > target:
+            r -= 1
 
-    res = []
+        else:
+            return [l + 1, r + 1]
 
-    for freq in range(len(nums) -1, 0, -1):
-        for number in buckets[freq]:
-            res.append[number]
+    #return
 
-            if len(res) == k:
-                return res
-            
+print(twoSum([2, 5, 6, 7, 8], target=11))
