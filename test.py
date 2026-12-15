@@ -11,6 +11,10 @@ def groupAnagram(strs):
             counts[ord(char) - ord("a")]
 
         result[tuple(counts)].append(word)
+        
+
+    return list(result.values())
+
 
 
 
