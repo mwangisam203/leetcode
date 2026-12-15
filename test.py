@@ -1,17 +1,14 @@
-def validAnagram(s, t): # rat -> art
-    if len(s) != len(t):
-        return False
+def twoSum(nums, target):
 
-    counts = {}
+    seen = {}
 
-    for char in s:
-        counts[char] = counts.get(char, 0) + 1
+    for i, num in enumerate(nums):
+        compliment = target - num
+        if compliment in seen:
+            return [seen[compliment], i]
+        seen[num] = i
 
-    for char in t:
-        if char not in counts or counts[char] == 0:
-            return False
-        counts[char] += 1
+    return []
 
-    return True
+print(twoSum([1, 7, 7, 9, 10], target=9))
 
-print(validAnagram(s="maize", t="azimd"))
