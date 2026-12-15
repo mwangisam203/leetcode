@@ -1,14 +1,17 @@
-def twoSum(nums, target):
 
-    seen = {}
+strs = ["act","pots","tops","cat","stop","hat"]
 
-    for i, num in enumerate(nums):
-        compliment = target - num
-        if compliment in seen:
-            return [seen[compliment], i]
-        seen[num] = i
+def groupAnagram(strs):
+    result = []
 
-    return []
+    for word in strs:
+        counts = [0] # a.....z, 
 
-print(twoSum([1, 7, 7, 9, 10], target=9))
+        for char in word:
+            counts[ord(char) - ord("a")]
 
+        result[tuple(counts)].append(word)
+
+
+
+    
