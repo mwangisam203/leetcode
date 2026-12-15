@@ -1,19 +1,14 @@
 def twoSum(nums, target):
+     left, right = 0, len(nums) - 1
 
-    l, r = 0, len(nums) - 1
+     while left < right:
+        curSum = nums[left] + nums[right]
 
-    while l < r:
-        sum = nums[l] + nums[r]
-
-        if sum < target:
-            l += 1
-
-        elif sum > target:
-            r -= 1
+        if curSum > target:
+            right -= 1
+        elif curSum < target:
+            left += 1
 
         else:
-            return [l + 1, r + 1]
-
-    #return
-
-print(twoSum([2, 5, 6, 7, 8], target=11))
+            return [left + 1, right + 1]
+        
