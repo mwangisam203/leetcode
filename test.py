@@ -1,20 +1,20 @@
-def topK(nums, k):
-    counts = {}
+def maxArea(height):
+    l, r = 0, len(height) - 1
+    maxArea = 0
 
-    for n in nums:
-        counts[n] = counts.get(n, 0) + 1
+    while l < r:
+        h = min(height[l], height[r])
+        width = r - l
 
-    buckets = [[] for _ in range(len(nums) + 1)]
+        area = h * width
+        maxArea = max(maxArea, area)
 
-    for number, frequency in counts.items():
-        buckets[frequency].append(number)
+        if height[l] < height[r]:
+            l += 1
 
-    res = []
+        else:
+            r -= 1
 
-    for frequency in range(len(nums) -1, 0, -1):
-        for number in buckets[frequency]:
-            res.append(number)
+    return maxArea
 
-            if len(res) == k:
-                return res
-print(topK([1, 1, 1, 2,2,3,3,3], k = 2))
+print(maxArea([1,7,2,5,4,7,3,6]))
