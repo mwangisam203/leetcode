@@ -1,26 +1,19 @@
 def palindrome(s):
-    l, r = 0, len(s) - 1
+    left, right = 0, len(s) - 1
 
-    while l < r:
-        if not s[l].isalnum():
-            l += 1
+
+    while left < right:
+        if not s[left].isalnum():
+            left += 1
             continue
 
-        if not s[r].isalnum():
-            r -= 1
+        if not s[right].isalnum():
+            right -= 1
             continue
 
-        
-        if s[l].lower() != s[r].lower():
+        if s[left].lower() != s[right].lower():
             return False
-        
-        l += 1
-        r -= 1
-        
+        left += 1
+        right -= 1
 
     return True
-
-
-print(palindrome("raceacar"))
-
-     
