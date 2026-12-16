@@ -3,30 +3,26 @@ def threeSum(nums):
     res = []
 
     for i, num in enumerate(nums):
-        if i > 0 and num == nums[i - 1]:
+        if i > 0 and num == nums[i -1]:
             continue
 
-        l, r = i + 1, len(nums) - 1
-        while l < r:
-            threeSum = num + nums[l] + nums[r]
+        left, right = i + 1, len(nums) - 1
+        while left < right:
+            sum = num + nums[left] + nums[right]
 
-            if threeSum > 0:
-                r -= 1
-
-            elif threeSum < 0:
-                l += 1
-                
+            if sum > 0:
+                right -= 1
+            elif sum < 0:
+                left += 1
             else:
-                res.append([num, nums[l], nums[r]])
-                l += 1
-                r -= 1
+                res.append([num, nums[left], nums[right]])
+                left += 1
+                right -= 1
 
-                while l < r and nums[l] == nums[l - 1]:
-                    l += 1
+                while left < right and nums[left] == nums[left - 1]:
+                    left += 1
 
     return res
-            
-
             
 
      
