@@ -1,28 +1,15 @@
-def threeSum(nums):
-    nums.sort()
-    res = []
+def twoSum(nums, target):
+    l, r = 0, len(nums) - 1
 
-    for i, num in enumerate(nums):
-        if i > 0 and num == nums[i -1]:
-            continue
+    while l < r:
+        curSum = nums[l] + nums[r]
 
-        left, right = i + 1, len(nums) - 1
-        while left < right:
-            sum = num + nums[left] + nums[right]
+        if curSum > target:
+            r -= 1
 
-            if sum > 0:
-                right -= 1
-            elif sum < 0:
-                left += 1
-            else:
-                res.append([num, nums[left], nums[right]])
-                left += 1
-                right -= 1
-
-                while left < right and nums[left] == nums[left - 1]:
-                    left += 1
-
-    return res
-            
+        elif curSum < target:
+            l += 1
+        else:
+            return [l + 1, r + 1]
 
      
