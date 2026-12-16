@@ -1,19 +1,20 @@
-def palindrome(s):
-    left, right = 0, len(s) - 1
+def topK(nums, k):
+    counts = {}
 
+    for n in nums:
+        counts[n] = counts.get(n, 0) + 1
 
-    while left < right:
-        if not s[left].isalnum():
-            left += 1
-            continue
+    buckets = [[] for _ in range(len(nums) + 1)]
 
-        if not s[right].isalnum():
-            right -= 1
-            continue
+    for number, frequency in counts.items():
+        buckets[frequency].append(number)
 
-        if s[left].lower() != s[right].lower():
-            return False
-        left += 1
-        right -= 1
+    res = []
 
-    return True
+    for frequency in range(len(nums) -1, 0, -1):
+        for number in buckets[frequency]:
+            res.append(number)
+
+            if len(res) == k:
+                return res
+print(topK([1, 1, 1, 2,2,3,3,3], k = 2))
