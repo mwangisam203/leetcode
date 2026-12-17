@@ -3,7 +3,7 @@ def maxArea(height):
     maxArea = 0
 
     while l < r:
-        h = min(height[l], height[r])
+        h = min(height[l], height[r]) 
         width = r - l
 
         area = h * width
