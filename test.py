@@ -1,7 +1,8 @@
-def longest(nums):
+def longestCon(nums):
     numSet = set(nums)
+    longest = 0
 
-    for num in numSet:
+    for num in nums:
         if (num - 1) not in numSet:
             length = 0
 
@@ -9,4 +10,8 @@ def longest(nums):
                 length += 1
             longest = max(longest, length)
 
-    return longest
+
+    return length
+
+    
+  
