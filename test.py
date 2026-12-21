@@ -1,17 +1,17 @@
-def longestCon(nums):
-    numSet = set(nums)
-    longest = 0
+def twoSum(nums, target):
+    l, r = 0, len(nums) - 1
 
-    for num in nums:
-        if (num - 1) not in numSet:
-            length = 0
+    while l < r:
+        totalsum = nums[l] + nums[r]
 
-            while (num + length) in numSet:
-                length += 1
-            longest = max(longest, length)
+        if totalsum < target:
+            l += 1
+        elif totalsum > target:
+            r -= 1
 
+        else:
+            return [l + 1, r + 1]
 
-    return length
+    return []
 
-    
-  
+print(twoSum([2,7,5,6,9], target=7))
