@@ -1,32 +1,20 @@
-tokens = ["1","2","+","3","*","4","-"]
+def longestConseq(nums):
+    numSet = set(nums)  
+    longest = 0
 
+    for n in nums:
+        if (n - 1) not in numSet:
+            length = 0
 
-def evalRPN(tokens):
-    stack = []
+            while (n + length) in numSet:
+                length += 1
 
-    for c in tokens:
-        if c == "+":
-            stack.append(stack.pop() + stack.pop())
+            longest = max(longest, length)
 
-        elif c == "-":
-            a, b = stack.pop(), stack.pop()
-            stack.append(b - a)
+    return longest
 
-        elif c == "*":
-            stack.append(stack.pop() * stack.pop())
+print(longestConseq([100, 1, 20, 3, 5, 2, 200, 4, 6]))
 
-        elif c == "/":
-            a, b = stack.pop(), stack.pop()
-            stack.append(int(b/a))
-
-        else:
-            stack.append(int(c))
-
-    return stack[0]
-
-print(evalRPN(["1","2","+","3","*","4","-"]
-))
-           
 
 
 
