@@ -1,26 +1,31 @@
-def trap(height):
-    if not height: return 0
+tokens = ["1","2","+","3","*","4","-"]
 
-    l, r = 0, len(height) - 1
-    leftMax, rightMax = height[l], height[r]
-    water = 0
-    
-    while l < r:
-        
-        if leftMax < rightMax:
-            l += 1
-            leftMax = max(leftMax, height[l])
-            water += leftMax - height[l]
-            
+
+def evalRPN(tokens):
+    stack = []
+
+    for c in tokens:
+        if c == "+":
+            stack.append(stack.pop() + stack.pop())
+
+        elif c == "-":
+            a, b = stack.pop(), stack.pop()
+            stack.append(b - a)
+
+        elif c == "*":
+            stack.append(stack.pop() * stack.pop())
+
+        elif c == "/":
+            a, b = stack.pop(), stack.pop()
+            stack.append(int(b/a))
+
         else:
-            r -= 1
-            rightMax = max(rightMax, height[r])
-            water += rightMax - height[r]
+            stack.append(int(c))
 
-    return water
+    return stack[0]
 
-
-print(trap([4, 2, 0, 3, 2, 5]))
+print(evalRPN(["1","2","+","3","*","4","-"]
+))
            
 
 
