@@ -1,17 +1,21 @@
-def longestConseq(nums):
-    numSet = set(nums)
-    longest = 0
+def maxArea(height):
+    left, right = 0, len(height) - 1
+    max_area = 0
 
-    for num in nums:
-        if (num - 1) not in numSet:
-            length = 0
+    while left < right:
+        h = min(height[left], height[right])
+        width = right - left
 
-            while (num + length) in numSet:
-                length += 1
+        area = h * width
 
-            longest = max(longest, length)
+        max_area = max(max_area, area)
 
-    return longest
+        if left < right:
+            left += 1
+        else:
+            r -= 1
 
-print(longestConseq([100, 3, 4, 30, 1, 80, 2]))
+    return max_area
+
+print(maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7]))
 
