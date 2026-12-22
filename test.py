@@ -1,19 +1,23 @@
-def validPar(s):
-    stack = []
+def validPalidrome(s):
+    l, r = 0, len(s) -1
 
-    pairs = {")" : "(", "}" : "{", "]" : "[]"}
+    while l < r:
+        if not s[l].isalnum():
+            l += 1
+            continue
 
-    for c in s:
-        if c in pairs:
-            if not stack or stack.pop() != pairs[c]:
-                return False
+        if not s[r].isalnum():
+            r -= 1
+            continue
 
-            else:
-                stack.append(c)
+        if s[l].lower() != s[r].lower():
+            return False
+        l += 1
+        r -= 1
 
-        return len(stack) == 0
-        #return True if len(stack) == 0 else False
+    return True
 
-print(validPar(s=['(', ')', '{', '}', '[' ']']))
+print(validPalidrome("Was it a car or a cat I saw?"
+))
 
 
