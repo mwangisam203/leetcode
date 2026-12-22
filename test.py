@@ -1,20 +1,19 @@
-def longestConseq(nums):
-    numSet = set(nums)  
-    longest = 0
+def validPar(s):
+    stack = []
 
-    for n in nums:
-        if (n - 1) not in numSet:
-            length = 0
+    pairs = {")" : "(", "}" : "{", "]" : "[]"}
 
-            while (n + length) in numSet:
-                length += 1
+    for c in s:
+        if c in pairs:
+            if not stack or stack.pop() != pairs[c]:
+                return False
 
-            longest = max(longest, length)
+            else:
+                stack.append(c)
 
-    return longest
+        return len(stack) == 0
+        #return True if len(stack) == 0 else False
 
-print(longestConseq([100, 1, 20, 3, 5, 2, 200, 4, 6]))
-
-
+print(validPar(s=['(', ')', '{', '}', '[' ']']))
 
 
